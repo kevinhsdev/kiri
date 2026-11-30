@@ -70,7 +70,7 @@ Prontuários têm dados pessoais, muitos de menores de idade, então o Kiri foi 
 
 - Os PDFs são lidos e gravados **localmente**, pelo navegador. Não existe servidor nem envio de arquivos.
 - As preferências ficam no próprio navegador (`localStorage` e `IndexedDB`).
-- A internet é usada só para carregar as bibliotecas PDF.js e Tesseract.js (e o modelo de idioma do OCR) a partir de um CDN.
+- A internet é usada só para carregar as bibliotecas PDF.js e Tesseract.js (e o modelo de idioma do OCR) a partir de um CDN, além das fontes da interface pelo Google Fonts. Nenhum conteúdo dos documentos é enviado.
 
 ## Como usar
 
