@@ -72,7 +72,7 @@ Medical records hold personal data, much of it about minors, so Kiri is built so
 
 - PDFs are read and written **locally**, by the browser. There is no server and no file upload.
 - Preferences are stored in the browser itself (`localStorage` and `IndexedDB`).
-- The internet is used only to load the PDF.js and Tesseract.js libraries (and the OCR language model) from a CDN.
+- The internet is used only to load the PDF.js and Tesseract.js libraries (and the OCR language model) from a CDN, plus the interface fonts from Google Fonts. No document content is sent.
 
 ## Usage
 
