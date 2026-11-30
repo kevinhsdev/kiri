@@ -1,242 +1,164 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=gradient&customColorList=6,11,20&text=Kiri&fontColor=fff&fontSize=38&fontAlignY=35&desc=Sistema%20interno%20para%20organiza%C3%A7%C3%A3o%20de%20prontu%C3%A1rios%20digitais&descAlignY=55&descSize=16"/>
+**🌐 English** · [Português (BR)](README.pt-BR.md)
 
-<br>
+<img src="assets/logo.svg" alt="Kiri" width="96">
 
-<img src="https://skillicons.dev/icons?i=html,css,javascript,git,github,vscode" />
+# Kiri
 
-<br>
+**Rename and file medical-record PDFs in seconds, right in the browser.**<br>
+No installation, no server, and no file ever leaves your computer.
 
-![Status](https://img.shields.io/badge/status-em%20uso-success?style=for-the-badge)
-![Versão](https://img.shields.io/badge/version-2.0-blue?style=for-the-badge)
-![License](https://img.shields.io/badge/license-MIT-6e40c9?style=for-the-badge)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![Status](https://img.shields.io/badge/status-in%20use-success)
+![No build](https://img.shields.io/badge/build-none-lightgrey)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black)
+![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8)
 
-> Sistema desenvolvido durante minha atuação como **Jovem Aprendiz** no  
-> **Instituto Educacional Luterano**, com foco em automatizar a organização de documentos digitais dos alunos.
-
-</div>
-
----
-
-# 📌 Sobre o projeto
-
-O **Kiri** (antigo PDF Renamer v2) é uma aplicação web desenvolvida para otimizar o processo interno de organização dos prontuários digitais dos alunos.
-
-Antes do sistema, cada documento precisava ser aberto, analisado, renomeado manualmente e salvo na pasta correta. Esse processo consumia bastante tempo durante matrículas e atualizações cadastrais.
-
-A aplicação automatiza praticamente todo esse fluxo, permitindo visualizar PDFs, identificar automaticamente o tipo do documento e salvá-lo diretamente na pasta do aluno com o nome padronizado.
-
-Além da produtividade, o objetivo foi reduzir erros humanos e padronizar a estrutura dos arquivos utilizados pelo setor administrativo.
-
----
-
-# ✨ Funcionalidades
-
-- 📄 Importação de múltiplos arquivos PDF
-- 👀 Visualização do documento sem sair da aplicação
-- 🤖 Classificação automática baseada no conteúdo do PDF
-- 🏷️ Sugestão automática do nome do arquivo
-- 📂 Salvamento direto na pasta do aluno
-- 📑 Navegação entre páginas
-- 🔎 Controle de zoom
-- 🔄 Rotação do documento
-- ⌨️ Atalhos de teclado para agilizar o trabalho
-- 📊 Barra de progresso da fila
-- 🔍 Pesquisa de arquivos carregados
-- 📁 Persistência da pasta utilizada anteriormente
-- ⚠️ Tratamento de arquivos duplicados
-- 📈 Exportação do histórico de renomeações
-- 💾 Armazenamento local de configurações
-
----
-
-## Demonstração
-
-```console
-┌─ Kiri ────────────────────────────────────────── 12 arquivos ──┐
-│                                                                │
-│  ▣ Pasta de destino: 2026_JOAO_SILVA        [trocar]           │
-│                                                                │
-│  scan_0041.pdf                                                 │
-│    ✦ FORMULARIO DE MATRICULA                                   │
-│  scan_0042.pdf                                                 │
-│    ✦ FICHA MEDICA ESCOLAR                                      │
-│  scan_0043.pdf                                                 │
-│    // digitalizado · manual                                    │
-│                                                                │
-│  Tipo: [FORMULARIO DE MATRICULA]  ✦ sugerido automaticamente   │
-│  > FORMULARIO DE MATRICULA 2026 .pdf          [Salvar]         │
-│                                                                │
-│  ✓ Gravado em 2026_JOAO_SILVA/FORMULARIO DE MATRICULA 2026.pdf │
-└────────────────────────────────────────────────────────────────┘
-```
-
-# 🚀 Tecnologias
-
-<div align="center">
-
-[![My Skills](https://skillicons.dev/icons?i=html,css,javascript,git,github,vscode)](https://skillicons.dev)
+**[Open Kiri](https://kevinhsdev.github.io/kiri/)** · [Report an issue](https://github.com/kevinhsdev/kiri/issues) · [Contributing](#contributing)
 
 </div>
 
-| Tecnologia | Utilização |
-|------------|------------|
-| HTML5 | Estrutura da aplicação |
-| CSS3 | Interface moderna e responsiva |
-| JavaScript (ES6+) | Lógica da aplicação |
-| PDF.js | Renderização e leitura dos PDFs |
-| File System Access API | Escrita direta nas pastas do Windows |
-| IndexedDB | Persistência da pasta selecionada |
-| LocalStorage | Configurações e preferências do usuário |
-
 ---
 
-# 🖥️ Interface
+> **Note:** the app interface is in Brazilian Portuguese, and the default document types (`FORMULARIO DE MATRICULA`, etc.) follow a Brazilian school's naming. Types and keywords can be changed in the app.
 
-## Principais recursos
+## About
 
-- Sidebar para gerenciamento dos arquivos
-- Visualizador integrado de PDF
-- Sistema inteligente de classificação
-- Barra de renomeação rápida
-- Indicadores de progresso
-- Painel de atalhos
-- Interface otimizada para uso diário
+Organizing student paperwork is tedious: open each scanned PDF, work out what it is, type a name in the institution's standard, find the student's folder and save. At enrollment time, that means hundreds of files.
 
----
+**Kiri** (formerly *PDF Renamer v2*) turns that into three steps: **drag in the PDFs, confirm the suggestion, save**. It reads the document's text, identifies its type, suggests the standardized name and writes the file straight to the right folder on your computer.
 
-# 🤖 Classificação Inteligente
+It was built while working as an apprentice at the **Instituto Educacional Luterano**, where the secretary's and finance offices use it daily, and released as open source so other institutions can use and adapt it.
 
-Um dos principais diferenciais do projeto é o sistema de classificação automática.
+## Features
 
-A aplicação realiza a leitura textual dos PDFs utilizando o **PDF.js**, identifica palavras-chave presentes no documento e sugere automaticamente o tipo correspondente.
+**Classification**
+- Reads the PDF text and **suggests the document type automatically** by keywords (enrollment form, medical record sheet, contract, school attendance statement, finance cover sheet and others).
+- **Portuguese OCR** for scanned documents with no searchable text (Tesseract.js).
+- **Keyword dictionary editable from the interface**, plus creation of new document types.
+- **Sector profiles** (Secretaria and Financeiro, i.e. administration and finance), each with its own types.
 
-Exemplos:
+**Filing**
+- **Saves straight into the student's folder**, with the standardized name and the year added automatically.
+- **Folder suggestion** based on the student name read from the document.
+- **Batch mode:** apply the suggestions for all files at once.
+- **Duplicate handling** (replace, save with a number such as "name (2)", or cancel).
+- Remembers the last destination folder.
+- **Export the rename history** as CSV.
 
-- Formulário de Matrícula
-- Contrato Educacional
-- Declaração de Escolaridade
-- Ficha Médica Escolar
-- Capa Financeiro
-- Documentos
+**Productivity**
+- Import many PDFs with **drag and drop**, a queue progress bar and search across loaded files.
+- Built-in viewer with page navigation, zoom and rotation.
+- **Fully keyboard-driven.**
+- Light and dark themes (follows the system) and installable as an app (PWA).
 
-Caso o documento seja digitalizado sem texto pesquisável, o sistema identifica essa situação e permite a classificação manual.
+### Keyboard shortcuts
 
----
+| Action | Key |
+|---|---|
+| Save and advance | `Enter` |
+| Next file | `Tab` |
+| Previous / next file | `Ctrl` + `↑` `↓` |
+| Previous / next page | `←` `→` |
+| Rotate the page | `R` |
+| Zoom in / out | `+` `−` |
+| Open the shortcut list | `?` |
+| Close panels | `Esc` |
 
-# ⚡ Recursos desenvolvidos
+## Privacy
 
-- Sistema de sugestões automáticas
-- Persistência da pasta de destino
-- Detecção de PDFs digitalizados
-- Suporte a arrastar e soltar (Drag & Drop)
-- Criação dinâmica de novos tipos de documentos
-- Inclusão automática do ano no nome do arquivo
-- Navegação totalmente por teclado
-- Controle inteligente de arquivos duplicados
-- Exportação de log em CSV
-- Interface inspirada em softwares profissionais
+Medical records hold personal data, much of it about minors, so Kiri is built so that **nothing leaves the computer**:
 
----
+- PDFs are read and written **locally**, by the browser. There is no server and no file upload.
+- Preferences are stored in the browser itself (`localStorage` and `IndexedDB`).
+- The internet is used only to load the PDF.js and Tesseract.js libraries (and the OCR language model) from a CDN.
 
-## Estrutura do projeto
+## Usage
 
-```
-renamer/
-├── index.html              # marcação e estrutura da interface
-├── assets/
-│   ├── css/
-│   │   └── style.css       # tokens de tema, layout e componentes
-│   ├── js/
-│   │   └── app.js          # classificador, File System Access, viewer
-│   └── img/
-│       ├── logo.svg        # logo (marca)
-│       └── icon.svg        # ícone do app / favicon
-└── README.md
-```
+### Online
 
-## Como executar
+Open **https://kevinhsdev.github.io/kiri/** in Chrome or Edge.
+
+1. Click **Escolher pasta…** (Choose folder) and select the destination folder (for example, the student's).
+2. Drag the PDFs onto the window.
+3. Check the suggested type and file name.
+4. Press `Enter` to save and move to the next one.
+
+### Locally
 
 ```bash
-# clonar o repositório
-git clone https://github.com/kevinhsdev/pdf-renamer.git
-cd pdf-renamer
+git clone https://github.com/kevinhsdev/kiri.git
+cd kiri
 
-# servir localmente (necessário: arquivo local via file:// bloqueia parte das APIs)
+# browsers block some APIs on file://, so use a local server
 python3 -m http.server 8000
-
-# abrir no navegador
-# http://localhost:8000
-
-# abra em um navegador compatível com a **File System Access API**, como o Google Chrome ou Microsoft Edge.
+# open http://localhost:8000
 ```
 
-> **Navegador:** a gravação direta em pasta requer Chrome ou Edge. No Firefox a ferramenta funciona normalmente, mas cai no download tradicional.
+There is no `npm install` and no build step: it is plain HTML, CSS and JavaScript.
 
-## Melhorias futuras
+### Compatibility
 
-- [x] OCR para documentos digitalizados sem camada de texto
-- [x] Sugestão de pasta do aluno pelo nome lido no documento
-- [x] Modo lote: aplicar sugestões de todos os arquivos de uma vez
-- [x] Perfis de tipos por setor (secretaria / financeiro)
-- [x] Dicionário de palavras-chave editável pela interface
+| Browser | Direct save to folder | Note |
+|---|---|---|
+| Chrome / Edge | Yes | Recommended (File System Access API) |
+| Firefox / Safari | No | Works, but the file is downloaded instead of written to the folder |
 
----
+## How it works
 
-# 💡 Problema solucionado
+1. **PDF.js** opens the file and extracts the text of each page.
+2. The text is normalized and scored against each type's keywords. Above a minimum threshold, the type becomes the suggestion.
+3. With no text (a scanned file), Kiri says so and offers **OCR** or manual classification.
+4. The final name is built from the type and the year, with characters invalid on Windows removed.
+5. The **File System Access API** writes the file into the chosen folder. The folder handle is kept in **IndexedDB** for the next session.
 
-Antes da ferramenta:
+## Project structure
 
-- Abrir PDF
-- Ler documento
-- Descobrir o tipo
-- Digitar nome
-- Escolher pasta
-- Salvar
+```
+kiri/
+├── index.html              # interface structure
+├── css/style.css           # theme, layout and components
+├── js/script.js            # classifier, OCR, viewer, File System Access
+├── assets/                 # logo, icon and PWA icons
+├── manifest.webmanifest    # install as an app
+├── PRODUCT.md              # context, audience and design direction
+└── LICENSE
+```
 
-Após o desenvolvimento:
+## Adapting it to your institution
 
-- Arrastar PDFs
-- Confirmar sugestões
-- Salvar
+Document types and classification rules are at the top of `js/script.js` (`PRESET_TYPES` and `CLASSIFY_RULES`). For daily use, the **keyword dictionary** can be edited directly in the interface, with no code changes.
 
-O tempo necessário para organizar dezenas de documentos foi reduzido significativamente, tornando o processo muito mais rápido e padronizado.
+## Roadmap
 
----
+- [x] OCR for scanned documents
+- [x] Folder suggestion from the name read in the document
+- [x] Batch mode
+- [x] Per-sector type profiles
+- [x] Editable keyword dictionary
+- [ ] Screenshots and a demo GIF
+- [ ] Offline support (service worker and local libraries)
+- [ ] Automated tests for the classifier
+- [ ] Export and import the dictionary and types
+- [ ] Translated interface
 
-# 📚 Aprendizados
+## Contributing
 
-Durante o desenvolvimento foram aplicados diversos conceitos importantes, como:
+Contributions are welcome: new types and keywords, classifier improvements, accessibility and tests.
 
-- Manipulação avançada de arquivos
-- APIs modernas do navegador
-- Leitura e renderização de PDFs
-- Organização de aplicações JavaScript
-- Persistência local de dados
-- UX voltada para produtividade
-- Otimização de fluxos administrativos
+1. Fork the repository and create a branch (`git checkout -b my-improvement`).
+2. Make your change and test it in Chrome or Edge.
+3. Open a Pull Request describing what changed and how to test it.
 
----
+When opening issues, **do not attach real PDFs or student data**.
 
-# 👨‍💻 Autor
+## License
 
-<div align="center">
+Released under the **MIT** license. See [`LICENSE`](LICENSE).
 
-<img src="https://avatars.githubusercontent.com/kevinhsdev" width="100"/>
+## Author
 
-### Kevin Henrique da Silva
+**Kevin Henrique Silva**, software engineering student (UMC).
 
-Desenvolvedor Full Stack em formação
-
-[![GitHub](https://img.shields.io/badge/GitHub-kevinhsdev-181717?style=for-the-badge&logo=github)](https://github.com/kevinhsdev)
-
-</div>
-
----
-
-<div align="center">
-
-⭐ Este projeto foi desenvolvido para uso interno no **Instituto Educacional Luterano** com o objetivo de automatizar um processo administrativo real, reduzindo tempo operacional e aumentando a padronização dos documentos.
-
-</div>
+[GitHub](https://github.com/kevinhsdev) · [LinkedIn](https://linkedin.com/in/kevinhs07)
